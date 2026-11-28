@@ -14,9 +14,9 @@ h1{font-family:var(--serif);font-size:clamp(32px,5vw,52px);margin:10px 0 14px;li
 .how div{border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px 16px;background:rgba(255,255,255,.05);font-size:14.5px;color:#cbd5e1}.how b{display:block;color:#fff;font-size:15.5px;margin-bottom:2px}
 .code{background:#fff;border-radius:16px;padding:18px 20px;max-width:620px;color:var(--slate-700);box-shadow:0 8px 24px rgba(0,0,0,.18)}
 .code label{font-weight:700;color:var(--navy-900);display:block;margin-bottom:8px}.code .row{display:flex;gap:10px;flex-wrap:wrap}
-.code input{flex:1;min-width:180px;font-size:17px;padding:11px 14px;border:1px solid var(--slate-300);border-radius:10px;letter-spacing:.08em;text-transform:uppercase}
+.code input::placeholder{text-transform:none;letter-spacing:.04em}.code input{flex:1;min-width:180px;font-size:17px;padding:11px 14px;border:1px solid var(--slate-300);border-radius:10px;letter-spacing:.08em;text-transform:uppercase}
 .btn{background:var(--gold-500);color:#1f1606;border:0;border-radius:10px;padding:11px 20px;font-weight:700;font-size:16px;cursor:pointer}
-.code small{display:block;color:var(--slate-500);margin-top:8px}.msg{margin-top:8px;font-weight:600;color:var(--green-600)}
+.code small{display:block;color:var(--slate-500);margin-top:8px}.msg{margin-top:8px;font-weight:600;color:var(--green-600)}.mie{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.mie a{background:var(--navy-900);color:#fff;text-decoration:none;font-weight:600;font-size:14.5px;padding:9px 14px;border-radius:10px}
 .intro{padding:40px 0 8px}.intro h2{font-family:var(--serif);color:var(--navy-900);font-size:28px;margin:0 0 6px}.intro p{margin:0;max-width:760px}
 .part{margin:30px 0}.ph{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;border-bottom:2px solid var(--navy-900);padding-bottom:8px;margin-bottom:14px}
 .pn{background:var(--navy-900);color:#fff;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:99px}
@@ -44,12 +44,12 @@ footer{background:var(--slate-50);border-top:1px solid var(--slate-200);padding:
     </symbol></svg>
 <div class="top"><div class="wrap"><svg viewBox="0 0 220 130"><use href="#logo"/></svg><span class="n">Giovanni Battista Donini</span></div></div>
 <header class="hero"><div class="wrap">
-<span class="kicker">A cura di Giovanni Battista Donini</span>
+<span class="kicker">Guide educative su risparmio e investimenti</span>
 <h1>Il percorso di consapevolezza <em>dell'investitore</em></h1>
 <p class="motto">Conoscere per decidere.</p>
 <p class="lead">Venti guide per capire come funzionano il risparmio e gli investimenti: dall'inflazione agli strumenti, dalle imposte alla famiglia. Non propongono prodotti: la aiutano a fare le domande giuste. Ogni guida richiede da 15 a 25 minuti, e si può fare nell'ordine che preferisce.</p>
 <div class="how"><div><b>Stimi, poi scopra</b>Ogni guida parte da una domanda e la confronta con la realtà.</div><div><b>Con i suoi numeri</b>Un simulatore mostra l'effetto sul suo caso.</div><div><b>Le sue domande</b>Alla fine, un riepilogo da portare al consulente.</div></div>
-<div class="code"><label for="c">Ha ricevuto un codice di accesso?</label><div class="row"><input id="c" placeholder="Es. K7PM-24RX" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn" id="b" onclick="apri()">Apri le mie guide</button></div><small>Il codice apre le guide scelte insieme al suo consulente. Nessun dato personale viene inviato. Le domande e le note restano salvate solo su questo dispositivo e non vengono inviate.</small><div class="msg" id="m"></div></div>
+<div class="code"><label for="c">Ha ricevuto un codice di accesso?</label><div class="row"><input id="c" placeholder="Es. K7PM-24RX" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn" id="b" onclick="apri()">Apri le mie guide</button></div><small>Il codice apre le guide scelte insieme al suo consulente. Nessun dato personale viene inviato. Le domande e le note restano salvate solo su questo dispositivo e non vengono inviate.</small><div class="msg" id="m"></div><div class="mie" id="mie"></div></div>
 </div></header>
 <main class="wrap">
 <div class="intro"><h2>Come è organizzato il percorso</h2><p>Sei parti, dalla base alla trasmissione del patrimonio. Le guide non ancora aperte sono disponibili con il suo consulente.</p></div>
@@ -66,6 +66,8 @@ function mostra(acc){
   const id=a.dataset.id;
   if(acc.guide[id]){n++;a.classList.add('open');a.querySelector('.st').textContent='Aperta per lei';a.href='guida.html?g='+encodeURIComponent(id);a.onclick=null;}
  });
+ const box=document.getElementById('mie'); box.innerHTML='';
+ document.querySelectorAll('.mod.open').forEach(a=>{const l=document.createElement('a'); l.href=a.href; l.textContent='Apri: '+a.querySelector('b').textContent; box.appendChild(l);});
  return n;
 }
 async function apri(){
@@ -86,7 +88,7 @@ async function apri(){
   if(acc.scade&&acc.scade<new Date().toISOString().slice(0,10)){err('Questo codice non è più attivo. Può chiederne uno nuovo al suo consulente.');return;}
   try{sessionStorage.setItem('gbd_accesso',JSON.stringify(acc));}catch(x){}
   const n=mostra(acc);
-  m.style.color='';m.textContent=(n===1?'Si è aperta 1 guida. La trova evidenziata':'Si sono aperte '+n+' guide. Le trova evidenziate')+' nel piano qui sotto.';
+  m.style.color='';m.textContent=(n===1?'Si è aperta 1 guida: può aprirla con il pulsante qui sotto.':'Si sono aperte '+n+' guide: può aprirle con i pulsanti qui sotto.');
  }catch(x){err('In questo momento non è possibile verificare il codice. Riprovi più tardi.');}
  finally{b.disabled=false;}
 }
